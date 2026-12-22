@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Scout — QA Senior · Thasin Jahangir</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="hd-left">
+    <h1>MISSION SCOUT</h1>
+    <div class="sub" id="sub-title">Chargement…</div>
+  </div>
+  <div class="hd-right" id="sync-state">—</div>
+</header>
+
+<section class="statsbar" id="statsbar"></section>
+
+<section class="toolbar">
+  <input type="search" id="q" placeholder="Rechercher (titre, société, mots-clés)…">
+  <label>Score ≥
+    <select id="f-score">
+      <option value="40">40 — excellent</option>
+      <option value="25">25 — très bon</option>
+      <option value="15" selected>15 — bon</option>
+      <option value="8">8 — moyen</option>
+      <option value="0">0 — tout</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="f-idf" checked> IDF + remote seulement</label>
+  <label>Statut
+    <select id="f-status">
+      <option value="" selected>tous</option>
+      <option value="nouveau">à vérifier</option>
+      <option value="verifie">vérifié</option>
+      <option value="poste">postulé</option>
+      <option value="relance">relance</option>
+      <option value="refuse">refusé</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<details class="panel">
+  <summary>Recherches directes sur les plateformes (manuelles — jamais de bot sur LinkedIn)</summary>
+  <ul class="links" id="direct-links"></ul>
+</details>
+
+<details class="panel">
+  <summary>Plan d'action — mission avant fin de semaine</summary>
+  <ol class="plan">
+    <li><b>Jour 1</b> : postuler aux 10 offres « excellent/très bon » (bouton Ouvrir + lettre pré-rédigée à relire).</li>
+    <li><b>Jour 1</b> : profils à jour — <a href="https://www.free-work.com" target="_blank" rel="noopener">Free-Work</a> (le plus gros gisement de missions QA banque), <a href="https://app.comet.co" target="_blank" rel="noopener">Comet</a>, <a href="https://www.malt.fr" target="_blank" rel="noopener">Malt</a> — ces plateformes poussent les profils récents et complets.</li>
+    <li><b>Chaque jour</b> : 5 réponses aux ESN qui postent le plus de QA (Byrongroup, INOV, SARIel, Gamme Solutions, Suricate — visibles dans la liste). Réponse &lt; 24 h = contrat.</li>
+    <li><b>Chaque jour</b> : relancer « à la main » 3 recruteurs vus la veille (message court, pas d'automatisation).</li>
+    <li><b>Dossier en cours</b> : BforBank (sélection en cours — à mentionner, c'est un signal fort).</li>
+    <li><b>Recharge</b> : lancer <code>./refresh.sh</code> chaque matin — le site repasse sur les offres la nuit si une tâche planifiée est activée.</li>
+  </ol>
+</details>
+
+<main id="list"></main>
+
+<footer>
+  <span id="foot"></span>
+  <span class="muted">Données : flux publics des plateformes (sitemap/JSON-LD Free-Work), aucune automatisation LinkedIn. Statuts stockés en local (navigateur) + Supabase si configuré dans config.js.</span>
+</footer>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
