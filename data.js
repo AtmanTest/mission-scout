@@ -1,1 +1,1 @@
-window.DATA = {"generated_at": "31/12/2026 08:00", "profile": "Thasin Jahangir · Ingénieur QA Senior freelance (SASU ATMAN) · 15 ans tests & recette · BRED · Accor · Oodrive · Paris / IDF / Remote", "jobs": []};
+window.DATA = {"generated_at": "01/01/2027 08:00", "profile": "Thasin Jahangir · Ingénieur QA Senior freelance (SASU ATMAN) · 15 ans tests & recette · BRED · Accor · Oodrive · Paris / IDF / Remote", "jobs": []};
